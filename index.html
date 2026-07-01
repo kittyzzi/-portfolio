@@ -3,132 +3,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thomas · AI 作品集</title>
+    <title>Thomas · 作品集</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif; background: #f8f9fa; color: #1a1a1a; line-height: 1.6; }
-        .container { max-width: 820px; margin: 0 auto; padding: 48px 24px; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         
-        header { text-align: center; margin-bottom: 48px; }
-        header h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
-        header p { color: #666; font-size: 16px; }
-        header .badge { display: inline-block; background: #1a568e; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 13px; margin-top: 12px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+            background: #0a0a0f;
+            color: #e8e8ed;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
 
-        section { margin-bottom: 48px; }
-        section h2 { font-size: 20px; font-weight: 600; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid #e8e8e8; color: #1a568e; }
+        /* ── 背景粒子效果 ── */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-        .card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #eee; }
-        .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-        .card .meta { font-size: 13px; color: #888; margin-bottom: 12px; }
-        .card .tag { display: inline-block; background: #eef3f8; color: #1a568e; padding: 2px 10px; border-radius: 12px; font-size: 12px; margin: 2px 4px 2px 0; }
-        .card ul { padding-left: 18px; margin-top: 10px; }
-        .card ul li { margin-bottom: 6px; font-size: 14px; color: #444; }
-        .card .metrics { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
-        .card .metric { background: #f5f7fa; padding: 8px 16px; border-radius: 8px; text-align: center; flex: 1; min-width: 80px; }
-        .card .metric .num { font-size: 22px; font-weight: 700; color: #1a568e; }
-        .card .metric .label { font-size: 11px; color: #888; margin-top: 2px; }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .project-card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #eee; }
-        .project-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-        .project-card .desc { font-size: 13px; color: #666; margin-bottom: 8px; }
-        .project-card .tag { display: inline-block; background: #eef3f8; color: #1a568e; padding: 1px 8px; border-radius: 10px; font-size: 11px; margin: 2px; }
+        /* ── Hero ── */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #e8e8ed 0%, #8888aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #8888aa;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(100, 120, 255, 0.12);
+            color: #8888ff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid rgba(100, 120, 255, 0.2);
+            margin-top: 16px;
+        }
+        .hero .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .hero .stats .num {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e8e8ed;
+        }
+        .hero .stats .label {
+            font-size: 13px;
+            color: #6666aa;
+            margin-top: 2px;
+        }
 
-        .badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .badge-list span { background: #f0f0f0; padding: 4px 12px; border-radius: 6px; font-size: 13px; color: #333; }
+        /* ── Section ── */
+        section {
+            margin-bottom: 80px;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6666aa;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
 
-        a { color: #1a568e; text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        /* ── 项目卡片 ── */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
 
-        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+        .project-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(100,120,255,0.05) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .project-card:hover {
+            border-color: rgba(100, 120, 255, 0.2);
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.05);
+        }
+        .project-card:hover::before { opacity: 1; }
+
+        .project-card .icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .project-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e8e8ed;
+            margin-bottom: 8px;
+        }
+        .project-card .desc {
+            font-size: 14px;
+            color: #8888aa;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .project-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .project-card .tags span {
+            background: rgba(100, 120, 255, 0.08);
+            color: #8888ff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .project-card .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(100, 120, 255, 0.1);
+            color: #8888ff;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(100, 120, 255, 0.15);
+        }
+        .project-card .btn:hover {
+            background: rgba(100, 120, 255, 0.18);
+            border-color: rgba(100, 120, 255, 0.3);
+        }
+
+        /* ── Career OS 特写 ── */
+        .featured {
+            background: linear-gradient(135deg, rgba(100,120,255,0.06) 0%, rgba(100,200,255,0.04) 100%);
+            border: 1px solid rgba(100, 120, 255, 0.12);
+            border-radius: 16px;
+            padding: 36px;
+            margin-bottom: 20px;
+        }
+        .featured .label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #8888ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .featured h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .featured .metrics {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+        .featured .metric {
+            text-align: center;
+            background: rgba(255,255,255,0.03);
+            padding: 12px 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 80px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .featured .metric .num {
+            font-size: 26px;
+            font-weight: 700;
+            color: #8888ff;
+        }
+        .featured .metric .lbl {
+            font-size: 12px;
+            color: #6666aa;
+            margin-top: 2px;
+        }
+        .featured .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+        .featured .skills span {
+            background: rgba(255,255,255,0.04);
+            color: #9999bb;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* ── Tools ── */
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .tools-grid span {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: #8888aa;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .tools-grid span:hover {
+            border-color: rgba(100,120,255,0.3);
+            color: #aaaacc;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 40px 0 60px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            color: #555588;
+            font-size: 14px;
+        }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 32px; }
+            .hero .stats { gap: 24px; }
+            .hero .stats .num { font-size: 22px; }
+            .featured .metrics { gap: 12px; }
+        }
     </style>
 </head>
 <body>
+
+<div class="bg-grid"></div>
+
 <div class="container">
 
-<header>
+<!-- ── Hero ── -->
+<div class="hero">
     <h1>Thomas</h1>
-    <p>应届毕业生 · AI 产品/运营方向 · 深圳</p>
-    <div class="badge">求职：电商服务数智化运营管培生</div>
-</header>
+    <p>用 AI 把想法变成产品</p>
+    <div class="badge">求职：电商服务数智化运营管培生 · 深圳</div>
+    <div class="stats">
+        <div><div class="num">4</div><div class="label">完整项目</div></div>
+        <div><div class="num">3</div><div class="label">已上线</div></div>
+        <div><div class="num">233</div><div class="label">AI岗位分析</div></div>
+        <div><div class="num">166</div><div class="label">覆盖公司</div></div>
+    </div>
+</div>
 
-<!-- Career OS -->
+<!-- ── 项目作品集 ── -->
 <section>
-    <h2>🔧 核心项目：Career OS — AI 求职决策系统</h2>
-    <div class="card">
-        <div class="meta">2026.06 - 至今 · 个人项目</div>
-        <p style="font-size:14px;color:#555;margin-bottom:12px;">多 Agent 协作系统，自动完成岗位采集、清洗、分析、报告输出全流程。</p>
+    <div class="section-title">Projects · 项目作品集</div>
+
+    <div class="project-grid">
+
+        <!-- 今天吃什么 -->
+        <div class="project-card" onclick="window.open('https://kittyzzi.github.io/what-to-eat-four/','_blank')">
+            <span class="icon">🍽️</span>
+            <h3>今天到底吃什么</h3>
+            <div class="desc">
+                帮朋友解决每天「吃什么」的终极难题。按身体状况推荐、饮食日历记录、月度饮食诊断——从需求发现到上线的完整产品实践。
+            </div>
+            <div class="tags">
+                <span>需求拆解</span>
+                <span>交互设计</span>
+                <span>AI辅助开发</span>
+            </div>
+            <a href="https://kittyzzi.github.io/what-to-eat-four/" target="_blank" class="btn">
+                🔗 查看在线项目 →
+            </a>
+        </div>
+
+        <!-- 愿望收集箱 -->
+        <div class="project-card" onclick="window.open('https://a6df2e086b3b43f080ce85e8176b73a6.app.codebuddy.work/','_blank')">
+            <span class="icon">🎁</span>
+            <h3>唔西妹西的愿望收集箱</h3>
+            <div class="desc">
+                给妹妹设计的愿望管理工具。新增、修改、删除、标记已完成、导出 PNG/PDF——一个完整的 CRUD 产品，从功能设计到 AI 辅助编码全部独立完成。
+            </div>
+            <div class="tags">
+                <span>功能设计</span>
+                <span>全栈开发</span>
+                <span>导出功能</span>
+            </div>
+            <a href="https://a6df2e086b3b43f080ce85e8176b73a6.app.codebuddy.work/" target="_blank" class="btn">
+                🔗 查看在线项目 →
+            </a>
+        </div>
+
+        <!-- 英语学习游戏 -->
+        <div class="project-card" onclick="window.open('https://8703dd8afb2b4d3cbbac0731c6a42548.app.codebuddy.work/','_blank')">
+            <span class="icon">📚</span>
+            <h3>英语学习互动游戏</h3>
+            <div class="desc">
+                为小学生设计的英语学习工具。图像出现自动读音、单词森林、句子峡谷、对话小镇——用游戏化场景让学习变得有趣。
+            </div>
+            <div class="tags">
+                <span>教育场景</span>
+                <span>互动设计</span>
+                <span>游戏化</span>
+            </div>
+            <a href="https://8703dd8afb2b4d3cbbac0731c6a42548.app.codebuddy.work/" target="_blank" class="btn">
+                🔗 查看在线项目 →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ── Career OS ── -->
+<section>
+    <div class="section-title">System · 核心系统</div>
+    <div class="featured">
+        <div class="label">🔧 AI Agent 自动化系统</div>
+        <h3>Career OS — 求职决策引擎</h3>
+        <p style="color:#8888aa;font-size:14px;line-height:1.8;">
+            多 Agent 协作系统，自动完成岗位采集、清洗、分析、报告输出全流程。<br>
+            一次指令触发：采集 Agent → 清洗 Agent → 分析 Agent → 报告 Agent → 发布。
+        </p>
         <div class="metrics">
-            <div class="metric"><div class="num">433</div><div class="label">原始岗位</div></div>
-            <div class="metric"><div class="num">233</div><div class="label">有效AI岗位</div></div>
-            <div class="metric"><div class="num">166</div><div class="label">覆盖公司</div></div>
-            <div class="metric"><div class="num">9</div><div class="label">数据源</div></div>
+            <div class="metric"><div class="num">433</div><div class="lbl">原始岗位</div></div>
+            <div class="metric"><div class="num">233</div><div class="lbl">有效AI岗</div></div>
+            <div class="metric"><div class="num">9</div><div class="lbl">数据源</div></div>
+            <div class="metric"><div class="num">7</div><div class="lbl">岗位分类</div></div>
         </div>
-        <ul>
-            <li>整合 OpenClaw / Claude / DeepSeek / Python，标准化 Prompt + JSON 接口实现工具间自动流转</li>
-            <li>多 Agent 分工：采集→清洗→分类→分析→报告输出，一次指令触发全流程</li>
-            <li>产出 3 份分析报告：市场分析 / 技能需求 / 个人匹配度</li>
-        </ul>
-        <div class="badge-list">
-            <span>OpenClaw</span><span>Claude</span><span>DeepSeek</span><span>Python</span><span>Agent编排</span><span>Prompt Engineering</span>
+        <p style="color:#8888aa;font-size:13px;margin-top:8px;">
+            📊 已产出市场分析报告 · 技能需求报告 · 个人匹配度报告
+        </p>
+        <div class="skills">
+            <span>OpenClaw</span><span>Claude</span><span>DeepSeek</span>
+            <span>Python</span><span>MCP</span><span>Agent编排</span>
+            <span>Prompt Engineering</span><span>Workflow Automation</span>
         </div>
     </div>
 </section>
 
-<!-- AI 对话数据处理 -->
+<!-- ── 工具链 ── -->
 <section>
-    <h2>📊 AI 对话数据处理</h2>
-    <div class="card">
-        <div class="meta">2026.05 - 2026.06 · 个人项目</div>
-        <ul>
-            <li>开发微信群聊自动导出与摘要系统，递归扫描历史对话，定时生成每日总结与周报</li>
-            <li>处理路径迁移（C→E盘）、定时任务配置、断点续跑等真实工程落地问题</li>
-            <li>核心能力：非结构化对话数据 → 结构化摘要输出</li>
-        </ul>
-        <div class="badge-list"><span>Python</span><span>自动化脚本</span><span>数据处理</span><span>定时任务</span></div>
+    <div class="section-title">Stack · 工具链</div>
+    <div class="tools-grid">
+        <span>GPT-4</span>
+        <span>Claude</span>
+        <span>Claude Code</span>
+        <span>Gemini</span>
+        <span>DeepSeek</span>
+        <span>OpenClaw</span>
+        <span>Cursor</span>
+        <span>Python</span>
     </div>
 </section>
 
-<!-- AI 辅助产品开发 -->
-<section>
-    <h2>🌐 AI 辅助产品开发</h2>
-    <div class="grid-2">
-        <div class="project-card">
-            <h4>🍽️ 今天吃什么</h4>
-            <div class="desc">按身体状况推荐、饮食日历、月度诊断</div>
-            <div><span class="tag">需求拆解</span><span class="tag">AI辅助编码</span><span class="tag">交互设计</span></div>
-        </div>
-        <div class="project-card">
-            <h4>🎁 愿望收集箱</h4>
-            <div class="desc">增删改查、导出 PDF/PNG</div>
-            <div><span class="tag">功能设计</span><span class="tag">全栈</span></div>
-        </div>
-        <div class="project-card">
-            <h4>📚 英语学习游戏</h4>
-            <div class="desc">图像读音、单词森林、句子峡谷、对话小镇</div>
-            <div><span class="tag">互动设计</span><span class="tag">教育场景</span></div>
-        </div>
-        <div class="project-card">
-            <h4>🎨 AI 生图系列</h4>
-            <div class="desc">IP形象、表情包、电商主图、公众号头图</div>
-            <div><span class="tag">Prompt设计</span><span class="tag">风格迁移</span></div>
-        </div>
-    </div>
-</section>
-
-<!-- 能力标签 -->
-<section>
-    <h2>🛠️ 工具与能力</h2>
-    <div class="badge-list">
-        <span>GPT-4</span><span>Claude</span><span>Claude Code</span><span>Gemini</span>
-        <span>DeepSeek</span><span>OpenClaw</span><span>Cursor</span>
-        <span>Python</span><span>Prompt Engineering</span>
-        <span>Agent 编排</span><span>Workflow Automation</span>
-        <span>MCP</span><span>数据分析</span>
-    </div>
-</section>
-
-<footer style="text-align:center;color:#999;font-size:13px;padding:32px 0 16px;border-top:1px solid #eee;">
+<footer>
     Thomas · 应届 · 深圳 · 随时到岗
 </footer>
 
